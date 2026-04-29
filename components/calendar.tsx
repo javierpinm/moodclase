@@ -4,7 +4,7 @@ import { useState, useMemo } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { MoodEntry, MOOD_EMOJIS, MOOD_BG_COLORS, MOOD_COLORS } from '@/lib/types';
 import { cn } from '@/lib/utils';
-import { motion, AnimatePresence } from 'motion/react';
+import { MOOD_EMOJIS, AnimatePresence } from 'motion/react';
 
 interface CalendarProps {
   entries: Record<string, MoodEntry>;
@@ -87,19 +87,19 @@ export function Calendar({ entries, selectedDate, onSelectDate }: CalendarProps)
   return (
     <div className="glass-panel overflow-hidden rounded-[2rem] p-8 relative shadow-2xl">
       <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 blur-[100px] -mr-32 -mt-32 rounded-full pointer-events-none"></div>
-      
+
       <div className="flex justify-between items-center mb-8 relative z-10">
         <h3 className="text-2xl font-headline font-bold capitalize tracking-tight text-on-surface">
           {monthName} {year}
         </h3>
         <div className="flex gap-2">
-          <button 
+          <button
             onClick={prevMonth}
             className="p-2.5 rounded-full hover:bg-surface-container-high transition-all outline-none focus:ring-2 focus:ring-primary/50 text-on-surface-variant hover:text-on-surface active:scale-95"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
-          <button 
+          <button
             onClick={nextMonth}
             className="p-2.5 rounded-full hover:bg-surface-container-high transition-all outline-none focus:ring-2 focus:ring-primary/50 text-on-surface-variant hover:text-on-surface active:scale-95"
           >
@@ -151,8 +151,8 @@ export function Calendar({ entries, selectedDate, onSelectDate }: CalendarProps)
                   onClick={() => onSelectDate(dateStr)}
                   className={cn(
                     "aspect-square rounded-xl sm:rounded-2xl flex flex-col items-center justify-center gap-0.5 sm:gap-1 transition-colors duration-300 relative outline-none",
-                    entry 
-                      ? cn(MOOD_BG_COLORS[entry.mood].replace('bg-', 'bg-') + '/20', 'border border-transparent') 
+                    entry
+                      ? cn(MOOD_BG_COLORS[entry.mood].replace('bg-', 'bg-') + '/20', 'border border-transparent')
                       : "bg-surface-container/50 hover:bg-surface-container-high text-on-surface-variant border border-white/[0.03]",
                     isSelected && entry && `ring-2 ring-offset-4 ring-offset-[#131313] ring-${MOOD_COLORS[entry.mood].replace('text-', '')}`,
                     isSelected && !entry && "ring-2 ring-offset-4 ring-offset-[#131313] ring-primary"
@@ -168,7 +168,7 @@ export function Calendar({ entries, selectedDate, onSelectDate }: CalendarProps)
                     {day}
                   </span>
                   {entry && (
-                    <motion.span 
+                    <motion.span
                       initial={{ scale: 0 }}
                       animate={{ scale: 1 }}
                       transition={{ type: "spring", bounce: 0.5 }}
